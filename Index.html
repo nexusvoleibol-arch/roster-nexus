@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Volleyball - Roster Oficial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. ESTILOS GENERALES (ATMÓSFERA PREMIUM EN MODO OSCURO)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: #0b0c10; /* Negro profundo */
+            color: #ffffff;
+            font-family: 'Urbanist', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Toque sutil de fondo para darle textura deportiva */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .portada-container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           2. LOGO DE LA ACADEMIA
+           ========================================================================== */
+        .logo-wrapper {
+            width: 180px; /* Tamaño ideal para el escudo */
+            margin: 0 auto 30px auto;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.4)); /* Brillo neón sutil */
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* ==========================================================================
+           3. TEXTOS PRINCIPALES
+           ========================================================================== */
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5.5rem; /* Tamaño imponente */
+            line-height: 0.9;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: #00ff88; /* Verde neón distintivo de Nexus */
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #c5c6c7;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 50px;
+        }
+
+        /* ==========================================================================
+           4. MENÚ DE BOTONES (NAVEGACIÓN)
+           ========================================================================== */
+        .menu-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .nav-btn:hover {
+            background: #00ff88;
+            color: #0b0c10; /* Cambia a fondo oscuro al pasar el cursor */
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Responsivo para pantallas pequeñas de celular */
+        @media (max-width: 600px) {
+            h1 { font-size: 3.5rem; }
+            .subtitle { font-size: 1.1rem; letter-spacing: 1px; }
+            .menu-nav { flex-direction: column; gap: 15px; padding: 0 20px; }
+            .nav-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portada-container">
+        
+        <div class="logo-wrapper">
+            <img src="logo_nexus.png" alt="Logo Nexus Volleyball Academy">
+        </div>
+
+        <h1>ROSTER OFICIAL<br><span>NEXUS</span></h1>
+        <p class="subtitle">Ancavol - Campeonato Nacional II 2026</p>
+        
+        <div class="menu-nav">
+            <a href="pre-mini-fem.html" class="nav-btn">PRE-MINI FEMENINA</a>
+            <a href="inter-fem.html" class="nav-btn">INTERMEDIA FEMENINA</a>
+            <a href="inter-masc.html" class="nav-btn">INTERMEDIA MASCULINA</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

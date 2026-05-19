@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intermedia Femenina - Roster Nexus</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0b0c10; color: #ffffff; padding: 40px 20px; min-height: 100vh; position: relative; overflow-x: hidden; }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(11, 12, 16, 0.85), rgba(11, 12, 16, 0.95)), url('imagenes/cancha-fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+
+        .nav-header { max-width: 1200px; margin: 0 auto 40px auto; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+        .nav-header h2 { font-size: 2rem; text-transform: uppercase; border-left: 5px solid #ff007f; padding-left: 15px; letter-spacing: 1px; text-shadow: 0 0 15px #ff007f; }
+        .back-btn { color: #ff007f; text-decoration: none; font-weight: bold; text-transform: uppercase; border: 1px solid #ff007f; padding: 8px 16px; border-radius: 4px; transition: 0.3s; background: rgba(11, 12, 16, 0.6); backdrop-filter: blur(5px); }
+        .back-btn:hover { background: #ff007f; color: #0b0c10; box-shadow: 0 0 20px #ff007f; }
+        
+        .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        
+        .flip-card { background-color: transparent; width: 100%; height: 400px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        
+        .flip-card-front, .flip-card-back { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            -webkit-backface-visibility: hidden; 
+            backface-visibility: hidden; 
+            border-radius: 14px; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        
+        .flip-card-front { 
+            background: rgba(255, 0, 127, 0.03); 
+            border: 2px solid rgba(255, 0, 127, 0.5); 
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.35), inset 0 0 15px rgba(255, 0, 127, 0.15);
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .flip-card:hover .flip-card-front {
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.6), inset 0 0 20px rgba(255, 0, 127, 0.3);
+            border-color: rgba(255, 0, 127, 0.8);
+        }
+        
+        .flip-card.captain-card .flip-card-front { 
+            border: 2px solid rgba(255, 0, 0, 0.8); 
+            background: rgba(255, 0, 0, 0.05); 
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5), inset 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+        .flip-card.captain-card:hover .flip-card-front { 
+            box-shadow: 0 0 45px rgba(255, 0, 0, 0.75), inset 0 0 25px rgba(255, 0, 0, 0.4);
+            border-color: rgba(255, 0, 0, 1);
+        }
+
+        .captain-icon { font-size: 4rem; color: #ff0000; margin-bottom: 20px; animation: pulse 2s infinite; filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.8)); }
+        .captain-title { font-size: 1.5rem; font-weight: bold; text-transform: uppercase; color: #ff0000; letter-spacing: 1px; text-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+        
+        .mystery-icon { font-size: 4rem; color: #ff007f; margin-bottom: 20px; animation: pulse 2s infinite; filter: drop-shadow(0 0 15px rgba(255, 0, 127, 0.8)); }
+        .card-number { font-size: 1.5rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #ffffff; text-shadow: 0 0 10px #ff007f; }
+        
+        .flip-card-back { 
+            background: rgba(10, 15, 23, 0.9); 
+            transform: rotateY(180deg); 
+            padding: 30px 20px; 
+            justify-content: flex-start; 
+            align-items: center; 
+            border: 2px solid rgba(255, 0, 127, 0.5);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+        }
+        .flip-card.captain-card .flip-card-back { 
+            border: 2px solid rgba(255, 0, 0, 0.6); 
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
+        }
+        
+        .player-name { color: #ff007f; font-size: 1.5rem; font-weight: bold; text-transform: uppercase; margin-bottom: 25px; border-bottom: 2px solid rgba(255, 0, 127, 0.3); padding-bottom: 10px; width: 100%; text-shadow: 0 0 10px rgba(255, 0, 127, 0.5); }
+        .captain-card .player-name { color: #ff0000; border-bottom: 2px solid rgba(255, 0, 0, 0.4); text-shadow: 0 0 15px rgba(255, 0, 0, 0.7); }
+        
+        .stats-list { list-style: none; width: 100%; margin-bottom: 20px; }
+        .stats-list li { font-size: 1.05rem; margin-bottom: 15px; color: #e0e0e0; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 5px; }
+        .stats-list li strong { color: #ffffff; text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+        
+        .back-footer { font-size: 0.85rem; color: #ff007f; text-transform: uppercase; font-weight: bold; margin-top: auto; letter-spacing: 1px; text-shadow: 0 0 5px #ff007f; }
+        .captain-card .back-footer { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 0.7; } }
+
+        /* ==========================================================================
+           ⚡ OPTIMIZACIÓN EXCLUSIVA PARA CELULARES (MEDIA QUERIES) ⚡
+           ========================================================================== */
+        @media (max-width: 600px) {
+            body { padding: 20px 12px; }
+            .nav-header { margin-bottom: 25px; flex-direction: row; justify-content: space-between; align-items: center; }
+            .nav-header h2 { font-size: 1.35rem; padding-left: 8px; border-left-width: 4px; }
+            .back-btn { padding: 6px 12px; font-size: 0.85rem; }
+            .roster-grid { gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+            .flip-card { height: 360px; }
+            .mystery-icon, .captain-icon { font-size: 3.2rem; margin-bottom: 15px; }
+            .card-number, .captain-title { font-size: 1.25rem; }
+            .player-name { font-size: 1.3rem; margin-bottom: 18px; }
+            .stats-list li { font-size: 0.95rem; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-header">
+        <h2>Convocadas - Intermedia Femenina</h2>
+        <a href="index.html" class="back-btn">⬅ Volver</a>
+    </div>
+    <div class="roster-grid">
+        <div class="flip-card captain-card" onclick="toggleFlip(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front"><div class="captain-icon">👑</div><div class="captain-title">CAPITANA</div></div>
+                <div class="flip-card-back">
+                    <div class="player-name">Lieth Sánchez</div>
+                    <ul class="stats-list"><li><span>Posición:</span> <strong>Central</strong></li><li><span>Rol:</span> <strong>Lider del Equipo</strong></li></ul>
+                    <div class="back-footer">Nexus Academy</div>
+                </div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="toggleFlip(this)"><div class="flip-card-inner"><div class="flip-card-front"><div class="mystery-icon">🏐</div><div class="card-number">Jugadora 2</div></div><div class="flip-card-back"><div class="player-name">Natalia Carpintero</div><ul class="stats-list"><li><span>Posición:</span> <strong>Armadora</strong></li></ul><div class="back-footer">Nexus Academy</div></div></div></div>
+        <div class="flip-card" onclick="toggleFlip(this)"><div class="flip-card-inner"><div class="flip-card-front"><div class="mystery-icon">🏐</div><div class="card-number">Jugadora 3</div></div><div class="flip-card-back"><div class="player-name">Analía Sánchez</div><ul class="stats-list"><li><span>Posición:</span> <strong>Central / Punta</strong></li></ul><div class="back-footer">Nexus Academy</div></div></div></div>
+        <div class="flip-card" onclick="toggleFlip(this)"><div class="flip-card-inner"><div class="flip-card-front"><div class="mystery-icon">🏐</div><div class="card-number">Jugadora 4</div></div><div class="flip-card-back"><div class="player-name">Jhoany Aponte</div><ul class="stats-list"><li><span>Posición:</span> <strong>Armadora / Opuesto</strong></li></ul><div class="back-footer">Nexus Academy</div></div></div></div>
+        <div class="flip-card" onclick="toggleFlip(this)"><div class="flip-card-inner"><div class="flip-card-front"><div class="mystery-icon">🏐</div><div class="card-number">Jugadora 5</div></div><div class="flip-card-back"><div class="player-name">Yailin Rodriguez</div><ul class="stats-list"><li><span>Posición:</span> <strong>Punta</strong></li></ul><div class="back-footer">Nexus Academy</div></div></div></div>
+        <div class="flip-card" onclick="toggleFlip(this)"><div class="flip-card-inner"><div class="flip-card-front"><div class="mystery-icon">🏐</div><div class="card-number">Jugadora 6</div></div><div class="flip-card-back"><div class="player-name">Sophia Batista</div><ul class="stats-list"><li><span>Posición:</span> <strong>Libero</strong></li></ul><div class="back-footer">Nexus Academy</div></div></div></div>
+        <div class="flip-card" onclick="toggleFlip(this)"><div class="flip-card-inner"><div class="flip-card-front"><div class="mystery-icon">🏐</div><div class="card-number">Jugadora 7</div></div><div class="flip-card-back"><div class="player-name">Sashyra Batista</div><ul class="stats-list"><li><span>Posición:</span> <strong>Central</strong></li></ul><div class="back-footer">Nexus Academy</div></div></div></div>
+        <div class="flip-card" onclick="toggleFlip(this)"><div class="flip-card-inner"><div class="flip-card-front"><div class="mystery-icon">🏐</div><div class="card-number">Jugadora 8</div></div><div class="flip-card-back"><div class="player-name">Nathalia Aparicio</div><ul class="stats-list"><li><span>Posición:</span> <strong>Punta</strong></li></ul><div class="back-footer">Nexus Academy</div></div></div></div>
+    </div>
+    <script>function toggleFlip(card) { card.classList.toggle('flipped'); }</script>
+</body>
+</html>
